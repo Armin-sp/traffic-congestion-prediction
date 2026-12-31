@@ -1,0 +1,122 @@
+rows: 5952 | train: 4761 | test: 1191 | weekday labels corrected on 2 days
+class balance (train):
+ Traffic Situation
+normal    0.623
+heavy     0.180
+low       0.135
+high      0.061
+Name: proportion, dtype: float64
+
+=== nowcast (vehicle counts + time) | KNN ===
+              precision    recall  f1-score   support
+
+         low       0.89      0.84      0.86       190
+      normal       0.92      0.94      0.93       642
+        high       0.72      0.61      0.66        79
+       heavy       0.91      0.93      0.92       280
+
+    accuracy                           0.90      1191
+   macro avg       0.86      0.83      0.84      1191
+weighted avg       0.90      0.90      0.90      1191
+
+
+=== nowcast (vehicle counts + time) | AdaBoost ===
+              precision    recall  f1-score   support
+
+         low       0.60      0.02      0.03       190
+      normal       0.75      0.97      0.84       642
+        high       0.74      0.66      0.70        79
+       heavy       0.91      0.94      0.93       280
+
+    accuracy                           0.79      1191
+   macro avg       0.75      0.64      0.62      1191
+weighted avg       0.76      0.79      0.72      1191
+
+
+=== nowcast (vehicle counts + time) | Random Forest ===
+              precision    recall  f1-score   support
+
+         low       0.94      0.98      0.96       190
+      normal       0.98      0.96      0.97       642
+        high       0.88      0.84      0.86        79
+       heavy       0.94      0.96      0.95       280
+
+    accuracy                           0.96      1191
+   macro avg       0.94      0.94      0.94      1191
+weighted avg       0.96      0.96      0.96      1191
+
+
+=== nowcast (vehicle counts + time) | XGBoost ===
+              precision    recall  f1-score   support
+
+         low       0.96      0.98      0.97       190
+      normal       0.98      0.97      0.98       642
+        high       0.91      0.92      0.92        79
+       heavy       0.96      0.97      0.97       280
+
+    accuracy                           0.97      1191
+   macro avg       0.95      0.96      0.96      1191
+weighted avg       0.97      0.97      0.97      1191
+
+
+=== forecast (time only) | KNN ===
+              precision    recall  f1-score   support
+
+         low       0.26      0.15      0.19       190
+      normal       0.63      0.85      0.72       642
+        high       0.11      0.03      0.04        79
+       heavy       0.85      0.62      0.72       280
+
+    accuracy                           0.63      1191
+   macro avg       0.46      0.41      0.42      1191
+weighted avg       0.59      0.63      0.59      1191
+
+
+=== forecast (time only) | AdaBoost ===
+              precision    recall  f1-score   support
+
+         low       0.50      0.01      0.02       190
+      normal       0.62      0.97      0.75       642
+        high       0.00      0.00      0.00        79
+       heavy       0.73      0.46      0.57       280
+
+    accuracy                           0.63      1191
+   macro avg       0.46      0.36      0.33      1191
+weighted avg       0.58      0.63      0.54      1191
+
+
+=== forecast (time only) | Random Forest ===
+              precision    recall  f1-score   support
+
+         low       0.45      0.17      0.25       190
+      normal       0.68      0.90      0.77       642
+        high       0.17      0.03      0.04        79
+       heavy       0.83      0.75      0.79       280
+
+    accuracy                           0.69      1191
+   macro avg       0.53      0.46      0.46      1191
+weighted avg       0.64      0.69      0.65      1191
+
+
+=== forecast (time only) | XGBoost ===
+              precision    recall  f1-score   support
+
+         low       0.63      0.12      0.20       190
+      normal       0.68      0.94      0.79       642
+        high       0.00      0.00      0.00        79
+       heavy       0.82      0.80      0.81       280
+
+    accuracy                           0.71      1191
+   macro avg       0.53      0.46      0.45      1191
+weighted avg       0.66      0.71      0.65      1191
+
+
+                        scenario         model  accuracy  macro_f1  weighted_f1  cv_macro_f1_mean  cv_macro_f1_std
+nowcast (vehicle counts + time)           KNN    0.8984    0.8408       0.8968            0.7973           0.0495
+nowcast (vehicle counts + time)      AdaBoost    0.7876    0.6246       0.7236            0.5960           0.0317
+nowcast (vehicle counts + time) Random Forest    0.9580    0.9356       0.9579            0.9046           0.0266
+nowcast (vehicle counts + time)       XGBoost    0.9698    0.9583       0.9698            0.9356           0.0184
+           forecast (time only)           KNN    0.6280    0.4178       0.5919            0.4459           0.0529
+           forecast (time only)      AdaBoost    0.6314    0.3346       0.5416            0.3203           0.0367
+           forecast (time only) Random Forest    0.6910    0.4640       0.6452            0.4615           0.0538
+           forecast (time only)       XGBoost    0.7112    0.4483       0.6472            0.4548           0.0567
